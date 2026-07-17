@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Analysis: MIT 18.100A</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #f5f5f5;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1000px;
+            aspect-ratio: 16/9;
+            background: #f5f5f5;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 80px 60px;
+            height: 100%;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Slide Styles */
+        .slide h1 {
+            font-size: 44pt;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .slide h2 {
+            font-size: 36pt;
+            color: #4a90d9;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .slide ul {
+            font-size: 26pt;
+            color: #2a2a2a;
+            line-height: 1.8;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .slide li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .slide li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #4a90d9;
+            font-size: 28pt;
+        }
+
+        .slide p {
+            font-size: 24pt;
+            color: #2a2a2a;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .insight {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f1f8;
+            border-left: 4px solid #4a90d9;
+            border-radius: 4px;
+            font-size: 22pt;
+            color: #1a1a2e;
+            font-style: italic;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #1a1a2e 0%, #4a90d9 100%);
+            color: #f5f5f5 !important;
+            text-align: center;
+            justify-content: center !important;
+        }
+
+        .title-slide h1 {
+            color: #f5f5f5;
+            font-size: 56pt;
+            margin-bottom: 20px;
+        }
+
+        .title-slide .subtitle {
+            font-size: 28pt;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+        }
+
+        .title-slide .course {
+            font-size: 24pt;
+            color: #b0d4ff;
+            margin-bottom: 10px;
+        }
+
+        .title-slide .date {
+            font-size: 20pt;
+            color: #90c0ff;
+        }
+
+        /* Summary Slide */
+        .summary-slide {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f1f8 100%);
+        }
+
+        .summary-slide h2 {
+            color: #1a1a2e;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            font-size: 18pt;
+            color: #666;
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        button {
+            background: #4a90d9;
+            color: #f5f5f5;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16pt;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 217, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 18pt;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+
+            .slide h1 {
+                font-size: 32pt;
+            }
+
+            .slide h2 {
+                font-size: 28pt;
+            }
+
+            .slide ul {
+                font-size: 20pt;
+            }
+
+            .slide p {
+                font-size: 18pt;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slide {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide active">
+            <h1>Real Analysis</h1>
+            <p class="course">MIT 18.100A – Spring 2023</p>
+            <p class="subtitle">Rigorous Foundations of Mathematics</p>
+            <p class="date">July 17, 2026</p>
+        </div>
+
+        <!-- Slide 2: Agenda -->
+        <div class="slide">
+            <h2>Course Overview</h2>
+            <ul>
+                <li>Convergence & Sequences</li>
+                <li>Series & Convergence Tests</li>
+                <li>Continuity & Limits</li>
+                <li>Differentiation & Integration</li>
+                <li>Key Theorems & Proofs</li>
+                <li>Problem-Solving Techniques</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Convergence of Sequences -->
+        <div class="slide">
+            <h2>Convergence of Sequences</h2>
+            <ul>
+                <li>Sequence (aₙ) converges to L</li>
+                <li>For all ε > 0, ∃ N such that</li>
+                <li>|aₙ - L| < ε for all n > N</li>
+                <li>Unique limit if it exists</li>
+                <li>Bounded ≠ Convergent</li>
+            </ul>
+            <div class="insight">💡 Key: N depends on ε</div>
+        </div>
+
+        <!-- Slide 4: Series Convergence -->
+        <div class="slide">
+            <h2>Series & Convergence</h2>
+            <ul>
+                <li>Series Σ aₙ converges if</li>
+                <li>sequence of partial sums converges</li>
+                <li>Divergence Test: lim aₙ ≠ 0 → diverges</li>
+                <li>Geometric series: |r| < 1 → converges</li>
+                <li>p-series: p > 1 → converges</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Convergence Tests -->
+        <div class="slide">
+            <h2>Key Convergence Tests</h2>
+            <ul>
+                <li>Comparison Test for positive terms</li>
+                <li>Limit Comparison Test</li>
+                <li>Ratio Test & Root Test</li>
+                <li>Alternating Series Test</li>
+                <li>Absolute vs. conditional convergence</li>
+            </ul>
+            <div class="insight">💡 Absolute convergence ⟹ Convergence</div>
+        </div>
+
+        <!-- Slide 6: Continuity & Limits -->
+        <div class="slide">
+            <h2>Continuity at a Point</h2>
+            <ul>
+                <li>f continuous at c: for all ε > 0</li>
+                <li>∃ δ > 0 such that</li>
+                <li>|x - c| < δ ⟹ |f(x) - f(c)| < ε</li>
+                <li>Limit equals function value</li>
+                <li>Composition of continuous functions</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Important Theorems -->
+        <div class="slide">
+            <h2>Fundamental Theorems</h2>
+            <ul>
+                <li><strong>IVT:</strong> f continuous on [a,b]</li>
+                <li>takes all values between f(a), f(b)</li>
+                <li><strong>EVT:</strong> f attains max and min</li>
+                <li><strong>Bolzano-Weierstrass:</strong></li>
+                <li>Bounded sequence has convergent subsequence</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Differentiation -->
+        <div class="slide">
+            <h2>Differentiability</h2>
+            <ul>
+                <li>f differentiable at c:</li>
+                <li>f'(c) = lim_{h→0} [f(c+h) - f(c)]/h</li>
+                <li>Derivative exists & is unique</li>
+                <li>Differentiable ⟹ Continuous</li>
+                <li>Local linear approximation</li>
+            </ul>
+        </div>
+
+        <!-- Slide 9: Integration -->
+        <div class="slide">
+            <h2>Integration & FTC</h2>
+            <ul>
+                <li>Riemann integral via Riemann sums</li>
+                <li><strong>Fundamental Theorem:</strong></li>
+                <li>d/dx ∫ₐˣ f(t)dt = f(x)</li>
+                <li>Continuous function has antiderivative</li>
+                <li>Integration & differentiation inverse</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Epsilon-Delta Proofs -->
+        <div class="slide">
+            <h2>Epsilon-Delta Proof Template</h2>
+            <ul>
+                <li>Let ε > 0 be given</li>
+                <li>Choose δ = f(ε)</li>
+                <li>Assume condition (|x - c| < δ)</li>
+                <li>Show conclusion (|f(x) - L| < ε)</li>
+                <li>Key: Show δ depends on ε</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Induction & Contradiction -->
+        <div class="slide">
+            <h2>Proof Techniques</h2>
+            <ul>
+                <li><strong>Induction:</strong> Base case + inductive step</li>
+                <li><strong>Contradiction:</strong> Assume negation,</li>
+                <li>derive contradiction, conclude original</li>
+                <li><strong>Squeeze Theorem:</strong> Bound</li>
+                <li>between two sequences with same limit</li>
+            </ul>
+        </div>
+
+        <!-- Slide 12: Monotone Convergence -->
+        <div class="slide">
+            <h2>Monotone Convergence Theorem</h2>
+            <ul>
+                <li>Bounded monotone sequence converges</li>
+                <li>Increasing & bounded above → has limit</li>
+                <li>Decreasing & bounded below → has limit</li>
+                <li>Limit is the supremum or infimum</li>
+                <li>Essential for proving convergence</li>
+            </ul>
+        </div>
+
+        <!-- Slide 13: Problem-Solving Checklist -->
+        <div class="slide">
+            <h2>Problem-Solving Strategy</h2>
+            <ul>
+                <li>Identify what to prove or find</li>
+                <li>List all given hypotheses</li>
+                <li>Classify problem type (limits, series, etc.)</li>
+                <li>Recall relevant theorems & definitions</li>
+                <li>Sketch proof outline before writing</li>
+            </ul>
+            <div class="insight">💡 Check hypotheses before applying theorems</div>
+        </div>
+
+        <!-- Slide 14: Common Mistakes -->
+        <div class="slide">
+            <h2>Mistakes to Avoid</h2>
+            <ul>
+                <li>Forgetting "N depends on ε"</li>
+                <li>Confusing lim with limsup</li>
+                <li>Assuming continuity without proof</li>
+                <li>Mixing absolute & conditional convergence</li>
+                <li>Not verifying theorem hypotheses first</li>
+            </ul>
+        </div>
+
+        <!-- Slide 15: Study Strategies -->
+        <div class="slide">
+            <h2>Study Tips for Success</h2>
+            <ul>
+                <li>Understand goal before attempting proof</li>
+                <li>Work examples by hand, not just reading</li>
+                <li>Use spaced repetition across days/weeks</li>
+                <li>Test yourself without looking at notes</li>
+                <li>Connect different topics conceptually</li>
+            </ul>
+        </div>
+
+        <!-- Slide 16: Key Concepts Checklist -->
+        <div class="slide">
+            <h2>Master These Concepts</h2>
+            <ul>
+                <li>Completeness of real numbers</li>
+                <li>Convergence of sequences & series</li>
+                <li>Continuity & limits (epsilon-delta)</li>
+                <li>Differentiation & integration</li>
+                <li>IVT, EVT, Monotone Convergence Theorem</li>
+            </ul>
+        </div>
+
+        <!-- Slide 17: Summary -->
+        <div class="slide summary-slide">
+            <h2>Key Takeaways</h2>
+            <ul>
+                <li>Real analysis provides <strong>rigorous foundations</strong> for calculus</li>
+                <li><strong>Epsilon-delta</strong> proofs are central to the course</li>
+                <li><strong>Convergence</strong> concepts apply to sequences and series</li>
+                <li><strong>Key theorems</strong> connect continuity, differentiation, integration</li>
+                <li><strong>Problem-solving</strong> requires practice and technique mastery</li>
+            </ul>
+        </div>
+
+        <!-- Slide 18: References -->
+        <div class="slide">
+            <h2>References & Resources</h2>
+            <ul>
+                <li><strong>Primary Textbook:</strong> text-2023.pdf</li>
+                <li><strong>Lectures 33–38:</strong> Comprehensive end-of-term coverage</li>
+                <li><strong>Practice Problems:</strong> With full solutions provided</li>
+                <li><strong>Midterm Materials:</strong> Checklist, reviews, exam solutions</li>
+                <li><strong>Quick Reference:</strong> Definitions, theorems, proof techniques</li>
+            </ul>
+        </div>
+
+        <div class="footer" id="footer">Slide <span id="current">1</span> of <span id="total">18</span></div>
+        <div class="controls">
+            <button onclick="prevSlide()">← Previous</button>
+            <button onclick="nextSlide()">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        document.getElementById('total').textContent = totalSlides;
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
